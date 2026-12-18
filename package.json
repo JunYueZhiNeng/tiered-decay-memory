@@ -1,0 +1,33 @@
+{
+  "name": "tiered-decay-memory",
+  "version": "0.2.0",
+  "description": "Zero-dependency model-agnostic memory store: three-slot quantitative tidal/decay/extraction with pluggable pin and compaction policies and an injectable clock.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "files": [
+    "src",
+    "docs",
+    "LICENSE",
+    "NOTICE",
+    "SECURITY.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "memory",
+    "agent",
+    "ai",
+    "decay",
+    "forgetting",
+    "long-term-memory",
+    "tiered-storage",
+    "zero-dependency"
+  ],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
