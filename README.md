@@ -1,171 +1,173 @@
 # tiered-decay-memory
 
-模型无关（model-agnostic）的**记忆生命周期库**：零依赖、确定性规则，让任何大模型或 Agent
-都拥有“记住、遗忘、沉淀”的能力，而不是无限堆积。
+[中文说明](./README.zh-CN.md) | English
 
-它解决长期陪伴型 AI 的基础问题——记忆不能无限增长，也不能全部丢失。当前默认提供
-**三槽位定量分布存储降级销毁**模型：活跃记忆按时间潮汐定量拆分，移除的内容进入沉淀槽
-九级风化，极少数被萃取进有界的核心槽长期保留。
+[![ci](https://github.com/JunYueZhiNeng/tiered-decay-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/JunYueZhiNeng/tiered-decay-memory/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 
-## 特性
+A **model-agnostic memory lifecycle library**: zero dependencies, deterministic
+rules. It gives any LLM or agent the ability to **remember, forget, and
+distill** — instead of piling up context forever.
 
-- **零运行时依赖**：仅使用 Node.js 内置能力，便于审计、嵌入与离线运行。
-- **模型无关**：不绑定任何模型、网络或数据库，引擎只负责确定性的时间规则。
-- **三槽位模型**：A 时间潮汐、B 九级风化、C 有界核心，带机器校验的守恒律。
-- **两个理念名**：核心长期守住约 1% 关键记忆，称“守一”；沉淀记忆如月亮被乌云渐次遮蔽般指数风化、先降级再销毁，称“隐月式”。
-- **可插拔策略**：保留（`PinPolicy`）与压缩（`CompactionPolicy`）都通过端口注入，模型逻辑留在库外。
-- **核心 fail-closed**：默认压缩只去重合并，绝不静默删除彼此不同的核心。
-- **可注入时钟**：测试时可压缩时间、精确控制每一次衰减。
-- **内置本地检索**：无模型、无网络也能做关键词打分检索，并支持序列化往返。
+Long-term companionship has a basic problem: memory cannot grow unbounded, and
+it cannot all be lost either. The default model is **three-slot quantitative
+storage with decay and destruction**: active memory splits on a tidal rhythm,
+removed content settles into a sediment slot that weathers through nine levels,
+and a tiny fraction is distilled into a bounded core slot for long-term keeping.
 
-## 安装
+## Features
+
+- **Zero runtime dependencies** — Node.js built-ins only; easy to audit, embed, and run offline.
+- **Model-agnostic** — no model, network, or database binding; the engine is pure deterministic time rules.
+- **Three-slot model** — A: tidal split, B: nine-level weathering, C: bounded core, with a machine-checked conservation law.
+- **Two named ideas** — the core keeps ~1% of key memories ("Shouyi", keep-one); sediment fades exponentially before destruction ("Yinyue-style", like the moon behind slow clouds).
+- **Pluggable policies** — pinning (`PinPolicy`) and compaction (`CompactionPolicy`) are injected ports; model logic stays outside the library.
+- **Fail-closed core** — default compaction only dedups/merges; it never silently deletes distinct core items.
+- **Injectable clock** — compress time in tests, control every decay step.
+- **Built-in local search** — keyword scoring with no model and no network, plus serialization round-trips.
+
+## Install
 
 ```bash
-npm install tiered-decay-memory
+npm install github:JunYueZhiNeng/tiered-decay-memory
 ```
 
-## 托管服务
+> The npm registry release is on the [roadmap](./ROADMAP.md); until then,
+> install directly from GitHub (zero dependencies, so this is equivalent).
 
-本库开源、零依赖，可完全自托管；需要官方托管平台（有记忆的 AI 开放接口），见：
-
-https://console.shuangshengjiai.com
-
-托管平台是独立的可选服务，不影响本库的开源能力与自托管部署。
-
-## 快速上手（三槽位）
+## Quickstart
 
 ```js
 const { ThreeSlotMemory } = require('tiered-decay-memory')
-
 const memory = new ThreeSlotMemory({ coreCapacity: 1000 })
 
-// 进入一批记忆（可带内容，尺寸单位由调用方定义，例如字节）
-memory.intake(10000, { content: '今天在江边走了走' })
+memory.intake(10000, { content: 'User prefers short answers.' })
+await memory.advance(1) // one tidal cycle (default: 1 day)
 
-// 推进若干个潮汐周期（默认每周期 1 天）
-await memory.advance(1)
-
-// 或基于注入时钟按已过去的整周期推进
-await memory.tick(Date.now())
-
-// 量化摘要与守恒校验
 console.log(memory.summary())
-console.log(memory.checkConservation()) // { balanced: true, residual: 0 }
+console.log(memory.checkConservation())
 ```
 
-## 三槽位生命周期
+Run the full example: `node examples/quickstart.js`. Real output:
 
-默认参数：保留率 \(r=1/3\)、移除率 \(d=2/3\)、萃取率 \(\epsilon=0.01\%\)、最高等级 9。
+```text
+summary: {
+  A: 3333, B: 6666, C: 1, coreItems: 1,
+  intakeCumulative: 10000, extractedCumulative: 1,
+  destroyedCumulative: 0, releasedCumulative: 0,
+  compactionEvents: 0, overCapacity: false, tombstones: 0
+}
+conservation: { balanced: true, intake: 10000, accounted: 10000, residual: 0 }
+restored balanced: true
+search "short": [ 'User preference: keep replies short' ]
+stats: { total: 2, hot: 1, cold: 0, pinned: 1 }
+```
 
-- **槽 A（active）**：每周期先萃取 \(\epsilon\)，剩余按 \(d/r\) 拆分——\(2/3\) 移 B、\(1/3\) 留存。
-- **槽 B（sediment）**：承接 A 移除的内容，每周期降一级；召回难易度 \(1-L/10\)，等级越高越难想起，9 级后物理销毁。
-- **槽 C（core）**：有界核心，超容量触发压缩；当前占用始终有界，累计萃取随时间线性增长。
+## Three-slot lifecycle
 
-关键公式：
+Default parameters: retention $r = 1/3$, removal $d = 2/3$, extraction
+$\epsilon = 0.01\%$, max level 9.
 
-\[
-E=\epsilon M,\quad X=d(M-E),\quad K=r(M-E),\quad E+X+K=M
-\]
+- **Slot A (active)** — each cycle extracts $\epsilon$ first, then splits the
+  rest by $d/r$: $2/3$ moves to B, $1/3$ stays.
+- **Slot B (sediment)** — receives A's removed content, drops one level per
+  cycle; recall difficulty is $1 - L/10$, and level 9 means physical destruction.
+- **Slot C (core)** — bounded; overflow triggers compaction; current usage
+  stays bounded while cumulative extraction grows linearly with time.
 
-\[
-f(k)=\big(r(1-\epsilon)\big)^k,\qquad c(t)=\epsilon t
-\]
+Key formulas:
 
-任意时刻满足守恒（`I` 流入、`D` 销毁、`P` 压缩释放）：
+$$E = \epsilon M,\quad X = d(M - E),\quad K = r(M - E),\quad E + X + K = M$$
 
-\[
-\sum I_t=A_t+\sum_L B_t(L)+C_t+D_t+P_t
-\]
+$$f(k) = \big(r(1 - \epsilon)\big)^k,\qquad c(t) = \epsilon t$$
 
-## 压缩策略（CompactionPolicy）
+Conservation holds at all times ($I$ intake, $D$ destroyed, $P$ released by
+compaction):
 
-默认 `DedupCompactionPolicy` 只做相同内容去重合并；去重后仍超容量时如实标记
-`overCapacity` 并保留内容。需要语义摘要时，在库外实现端口并注入：
+$$\sum I_t = A_t + \sum_L B_t(L) + C_t + D_t + P_t$$
+
+The checker uses a float-aware tolerance (strict 1e-9 for small ledgers,
+relative 1e-12 at scale) and always reports the raw residual.
+
+## Compaction policy
+
+The default `DedupCompactionPolicy` only merges identical content; if the core
+is still over capacity afterwards, it marks `overCapacity` truthfully and keeps
+the content. For semantic summarization, implement the port outside the library
+and inject it:
 
 ```js
 const { CompactionPolicy } = require('tiered-decay-memory')
-
 class ModelCompactionPolicy extends CompactionPolicy {
-  constructor(client) {
-    super('model')
-    this.client = client
-  }
-
+  constructor(client) { super('model'); this.client = client }
   async compact({ coreItems, capacity, now }) {
     const merged = await this.client.summarize(coreItems)
     return { items: merged, reclaimed: 0, merged: 0, overCapacity: false }
   }
 }
-
 new ThreeSlotMemory({ coreCapacity: 1000, compactionPolicy: new ModelCompactionPolicy(client) })
 ```
 
-## 经典两级 API（v0.1，继续保留）
+## Classic two-tier API (v0.1, still supported)
 
-更简单的 hot/cold 两级模型仍可用，适合只需要“热层沉淀 + 冷层衰减 + 钉住”的场景：
+For simple "hot settles to cold, cold decays, pin what matters" use cases:
 
 ```js
 const { TieredMemory } = require('tiered-decay-memory')
-
 const memory = new TieredMemory()
-const id = memory.add('用户偏好：回复尽量简短')
-memory.tick()                 // 热层到期沉淀、冷层逐级衰减
-const hits = memory.search('回复偏好')
+const id = memory.add('User preference: keep replies short')
+memory.pin(id)
+memory.tick()
+const hits = memory.search('short')
 ```
 
-- 热层（hot）：存活超过 `hotMaxAgeMs`（默认 30 天）后沉淀到冷层。
-- 冷层（cold）：每 `decayIntervalMs`（默认 7 天）降一级，0 到 9，9 级后物理删除。
-- 钉住（pinned）：通过 `PinPolicy`（内置 `ManualPinPolicy`、`KeywordPinPolicy`）决定，钉住项不衰减。
+- **Hot**: settles to cold after `hotMaxAgeMs` (default 30 days).
+- **Cold**: drops one level per `decayIntervalMs` (default 7 days), 0–9, destroyed at 9.
+- **Pinned**: via `PinPolicy` (`ManualPinPolicy`, `KeywordPinPolicy` built in); pinned items never decay.
 
-## 注入时钟（便于测试）
+## Clock injection (for tests)
 
 ```js
 let now = 0
 const memory = new ThreeSlotMemory({ clock: () => now })
 memory.intake(10000)
 now += 3 * 24 * 60 * 60 * 1000
-await memory.tick(now) // 精确控制时间推进，无需真实等待
+await memory.tick(now) // exact time travel, no real waiting
 ```
 
-## 序列化与持久化
+## Serialization & persistence
 
 ```js
 const data = memory.toJSON()
 const restored = ThreeSlotMemory.fromJSON(data, { compactionPolicy, clock })
 ```
 
-序列化结果为中立数据，由上层决定加密或存储方式，本库不碰密钥。
+Serialized output is neutral data; encryption and storage belong to the layer
+above. This library never touches keys or credentials.
 
-## API 概览
+## Benchmarks
 
-ThreeSlotMemory：
+Reproducible numbers (including an honest O(N) search limitation) live in
+[BENCHMARK.md](./BENCHMARK.md); run `node bench/run.js` yourself. Headline:
+365 tidal cycles over 3.65M memory units take ~10 ms on a modest cloud VM.
 
-| 方法 / 字段 | 说明 |
-| --- | --- |
-| `intake(amount, opts?)` | 进入一批记忆，`opts.content` 可带内容 |
-| `advance(cycles, now?)` | 推进若干潮汐周期（async） |
-| `tick(now?)` | 按时钟推进整周期（async） |
-| `summary()` | 量化摘要（含只加不减的审计计数） |
-| `checkConservation()` | 守恒校验，返回 `{ balanced, residual }` |
-| `A` / `B` / `C` | 各槽当前量 |
-| `toJSON()` / `fromJSON()` | 序列化与恢复 |
+## Docs & project
 
-TieredMemory：
+- [Three-slot spec v0.2](./docs/SPEC-v0.2.md) (with a 2TB/day capacity appendix)
+- [Tiered decay spec v0.1](./docs/SPEC.md)
+- [ROADMAP](./ROADMAP.md) · [BENCHMARK](./BENCHMARK.md) · [CONTRIBUTING](./CONTRIBUTING.md)
+- [SECURITY](./SECURITY.md) · [TRADEMARKS](./TRADEMARKS.md) · [NOTICE](./NOTICE)
 
-| 方法 | 说明 |
-| --- | --- |
-| `add(content, opts?)` | 写入记忆，返回 id |
-| `pin(id)` / `unpin(id)` | 钉住 / 取消钉住 |
-| `tick(now?)` | 一轮时间衰减 |
-| `consolidate(turn?, now?)` | 先策略钉住再衰减 |
-| `recall(limit?)` / `search(query?)` | 召回 / 本地检索 |
-| `stats()` / `toJSON()` / `fromJSON()` | 统计与序列化 |
+## Hosted service (optional)
 
-## 规范与文档
+This library is open source and fully self-hostable. If you want a managed
+platform instead (a memory-enabled AI open API), see
+https://console.shuangshengjiai.com — an independent, optional, closed-source
+service that does not limit this library in any way.
 
-- [三槽位规范 v0.2](./docs/SPEC-v0.2.md)（含 2TB/天容量附录）
-- [分级衰减规范 v0.1](./docs/SPEC.md)
+## License & trademarks
 
-## 许可证
-
-[Apache License 2.0](./LICENSE)
+[Apache License 2.0](./LICENSE). Brand names and logos (SSJ, 双生纪/双行纪,
+TwinAgent, the knot logo) are **not** covered by the license — see
+[TRADEMARKS.md](./TRADEMARKS.md).

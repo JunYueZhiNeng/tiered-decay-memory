@@ -281,8 +281,12 @@ class ThreeSlotMemory {
     const bSum = this._B.reduce((a, x) => a + x, 0)
     const accounted = this._A + bSum + this.C + this.destroyedCumulative + this.releasedCumulative
     const residual = this.intakeCumulative - accounted
+    // Float-aware tolerance: keep the strict 1e-9 bound for small ledgers,
+    // but scale with throughput so long-running ledgers are not failed by
+    // IEEE754 accumulation noise alone. The raw residual is always reported.
+    const tolerance = Math.max(1e-9, Math.abs(this.intakeCumulative) * 1e-12)
     return {
-      balanced: Math.abs(residual) < 1e-9,
+      balanced: Math.abs(residual) <= tolerance,
       intake: this.intakeCumulative,
       accounted,
       residual

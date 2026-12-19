@@ -1,6 +1,6 @@
 {
   "name": "tiered-decay-memory",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency model-agnostic memory store: three-slot quantitative tidal/decay/extraction with pluggable pin and compaction policies and an injectable clock.",
   "main": "src/index.js",
   "type": "commonjs",
@@ -10,10 +10,15 @@
     "LICENSE",
     "NOTICE",
     "SECURITY.md",
-    "README.md"
+    "README.md",
+    "README.zh-CN.md",
+    "ROADMAP.md",
+    "TRADEMARKS.md"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "example": "node examples/quickstart.js",
+    "bench": "node bench/run.js"
   },
   "keywords": [
     "memory",
@@ -25,6 +30,14 @@
     "tiered-storage",
     "zero-dependency"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JunYueZhiNeng/tiered-decay-memory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JunYueZhiNeng/tiered-decay-memory/issues"
+  },
+  "homepage": "https://github.com/JunYueZhiNeng/tiered-decay-memory#readme",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=18"
