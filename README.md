@@ -24,6 +24,14 @@
 npm install tiered-decay-memory
 ```
 
+## 托管服务
+
+本库开源、零依赖，可完全自托管；需要官方托管平台（有记忆的 AI 开放接口），见：
+
+https://console.shuangshengjiai.com
+
+托管平台是独立的可选服务，不影响本库的开源能力与自托管部署。
+
 ## 快速上手（三槽位）
 
 ```js
