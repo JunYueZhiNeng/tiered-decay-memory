@@ -154,7 +154,7 @@ Reproducible numbers (including an honest O(N) search limitation) live in
 
 ## Docs & project
 
-- **Official spec archive (canonical, timestamped)**: https://shuangshengjiai.com/opensource/ — GitHub and Gitee are official mirrors.
+- **Official spec archive (canonical, timestamped)**: https://shuangshengjiai.com/opensource/ — GitHub is the official mirror (Gitee planned).
 - [Three-slot spec v0.2](./docs/SPEC-v0.2.md) (with a 2TB/day capacity appendix)
 - [Tiered decay spec v0.1](./docs/SPEC.md)
 - [ROADMAP](./ROADMAP.md) · [BENCHMARK](./BENCHMARK.md) · [CONTRIBUTING](./CONTRIBUTING.md)

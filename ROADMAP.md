@@ -55,7 +55,7 @@ TwinAgent brain stay closed.
   "free to start / invite-only beta / business partnership" wording only;
   no public self-serve large plans until compliance is confirmed.
 - **Official sources**: the project-site spec archive (timestamped) is the
-  canonical source; GitHub and Gitee are official mirrors, cross-linked.
+  canonical source; GitHub is the official mirror, cross-linked (Gitee mirror planned).
   README, LICENSE, manifest and SHA256SUMS must match across all three.
 - **Pre-release gate**: zero hits in secret/key/private-key/internal-path
   scans, CI green on all supported Node versions, unpack-and-run verified,
@@ -91,8 +91,8 @@ TwinAgent 大脑闭源。
   绝对化措辞，不作永久性安全承诺，不承诺终身价格。
 - **导流口径**：文末统一挂 https://console.shuangshengjiai.com ，仅用
   "免费起步/邀请内测/对公合作"；合规确认前不公开自助大套餐。
-- **主源与镜像**：官网规范库（带时间戳）为官方主源，GitHub/Gitee 为官方镜像互链；
-  三处 README、LICENSE、manifest、SHA256SUMS 同版本同哈希。
+- **主源与镜像**：官网规范库（带时间戳）为官方主源，GitHub 为官方镜像互链（Gitee 待接入）；
+  两处 README、LICENSE、manifest、SHA256SUMS 同版本同哈希。
 - **发布前过闸**：敏感词/密钥/私钥/内网路径零命中，CI 全绿，解压即跑实测，
   benchmark 真实可复现，包名先查重防抢注防混淆。
 - **平台规矩**：各平台按各自规则原生发文，不硬广、不刷屏。
