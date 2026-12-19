@@ -40,6 +40,29 @@ TwinAgent brain stay closed.
   repository. Intelligence enters only through the policy ports.
 - No network access, no credentials, no hidden telemetry in the library.
 
+## Release red lines (binding for every public release)
+
+- **Open boundary**: only the spec (three-slot flow, Shouyi / Yinyue-style
+  decay) and the zero-dependency reference implementation are published,
+  under Apache-2.0. Active closed-source implementations, the closed brain,
+  root/payment/upstream keys, internal codenames, internal paths, and the
+  soul autofill area never enter the package, docs, logs, or screenshots.
+- **Wording**: technical claims only. No militarized wording and no absolute
+  security or permanence claims, no lifetime pricing promises. Talk about the
+  forgetting boundary, three slots, edge-side trust, and Shouyi retention.
+- **Funnel**: articles end with https://console.shuangshengjiai.com using
+  "free to start / invite-only beta / business partnership" wording only;
+  no public self-serve large plans until compliance is confirmed.
+- **Official sources**: the project-site spec archive (timestamped) is the
+  canonical source; GitHub and Gitee are official mirrors, cross-linked.
+  README, LICENSE, manifest and SHA256SUMS must match across all three.
+- **Pre-release gate**: zero hits in secret/key/private-key/internal-path
+  scans, CI green on all supported Node versions, unpack-and-run verified,
+  benchmarks real and reproducible, package name checked for squatting and
+  confusion before publishing.
+- **Platform etiquette**: each community gets a native write-up following
+  its own rules; no cross-posted hard ads, no spam.
+
 ---
 
 ## 中文
@@ -56,3 +79,18 @@ TwinAgent 大脑闭源。
 - **远期 v0.3+**：Python/Go 实现、主流 Agent 框架适配、压缩策略参考实现、
   托管云承接（console.shuangshengjiai.com，独立可选、闭源）。
 - **明确不做**：本仓库不含模型大脑、角色 IP、业务数据；不联网、不持密钥、无遥测。
+
+### 发布红线（每次公开发布必须遵守）
+
+- **开源边界**：只公开三槽流转规范（守一/隐月式）与零依赖参考实现，Apache-2.0。
+  现役闭源实现、闭源大脑、根密钥/支付密钥/上游 Key、内部代号、内部路径、
+  灵魂自填区一律不进包、不进文档、不进日志截图。
+- **文案口径**：只讲技术——遗忘界、三槽、端侧可信、守一存根；不使用军事化、
+  绝对化措辞，不作永久性安全承诺，不承诺终身价格。
+- **导流口径**：文末统一挂 https://console.shuangshengjiai.com ，仅用
+  "免费起步/邀请内测/对公合作"；合规确认前不公开自助大套餐。
+- **主源与镜像**：官网规范库（带时间戳）为官方主源，GitHub/Gitee 为官方镜像互链；
+  三处 README、LICENSE、manifest、SHA256SUMS 同版本同哈希。
+- **发布前过闸**：敏感词/密钥/私钥/内网路径零命中，CI 全绿，解压即跑实测，
+  benchmark 真实可复现，包名先查重防抢注防混淆。
+- **平台规矩**：各平台按各自规则原生发文，不硬广、不刷屏。
