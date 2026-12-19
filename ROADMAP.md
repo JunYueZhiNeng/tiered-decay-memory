@@ -23,7 +23,8 @@ TwinAgent brain stay closed.
 - CI badge via GitHub Actions. (done)
 - npm registry release (until then, install from GitHub).
 - Gitee mirror for mainland-China access.
-- Public spec archive with timestamps on the project site.
+- Public spec archive with timestamps on the project site. (done:
+  https://shuangshengjiai.com/opensource/)
 - Indexed retrieval backend to replace the O(N) full-scan local search.
 
 ## Later — v0.3+
@@ -75,7 +76,8 @@ TwinAgent 大脑闭源。
   约 1% 萃取（守一）、隐月式渐进风化、守恒审计（浮点容差）、fail-closed 压缩、
   可插拔策略端口、可注入时钟、经典两级 API、Apache-2.0、44 项测试。
 - **下一步 v0.2.x（进行中）**：双语文档/示例/基准（已完成）、CI 徽章（已完成）、
-  npm 发布、Gitee 镜像、官网规范库时间戳、索引检索替代全表扫描。
+  npm 发布、Gitee 镜像、索引检索替代全表扫描；官网规范库主源已上线：
+  https://shuangshengjiai.com/opensource/
 - **远期 v0.3+**：Python/Go 实现、主流 Agent 框架适配、压缩策略参考实现、
   托管云承接（console.shuangshengjiai.com，独立可选、闭源）。
 - **明确不做**：本仓库不含模型大脑、角色 IP、业务数据；不联网、不持密钥、无遥测。

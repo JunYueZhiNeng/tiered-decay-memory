@@ -167,6 +167,7 @@ TieredMemory：
 
 ## 规范与文档
 
+- **官方主源（带时间戳）**：https://shuangshengjiai.com/opensource/ —— GitHub/Gitee 为官方镜像。
 - [三槽位规范 v0.2](./docs/SPEC-v0.2.md)（含 2TB/天容量附录）
 - [分级衰减规范 v0.1](./docs/SPEC.md)
 - [ROADMAP](./ROADMAP.md) · [BENCHMARK](./BENCHMARK.md) · [CONTRIBUTING](./CONTRIBUTING.md)
