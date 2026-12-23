@@ -12,6 +12,7 @@
     "SECURITY.md",
     "README.md",
     "README.zh-CN.md",
+    "CHANGELOG.md",
     "ROADMAP.md",
     "TRADEMARKS.md"
   ],
@@ -24,10 +25,16 @@
     "memory",
     "agent",
     "ai",
+    "llm-agent",
     "decay",
     "forgetting",
     "long-term-memory",
     "tiered-storage",
+    "memory-layer",
+    "context-window",
+    "agent-state",
+    "self-hosted",
+    "deterministic",
     "zero-dependency"
   ],
   "repository": {
