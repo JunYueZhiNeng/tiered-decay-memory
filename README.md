@@ -27,6 +27,31 @@ and a tiny fraction is distilled into a bounded core slot for long-term keeping.
 - **Injectable clock** — compress time in tests, control every decay step.
 - **Built-in local search** — keyword scoring with no model and no network, plus serialization round-trips.
 
+## When to use it — and when not to
+
+Most "agent memory" projects are a vector store plus a prompt. This one is the
+opposite: it is the **lifecycle** layer — what happens to a memory over time.
+
+**Use it when:**
+
+- Your agent runs for months, and the context can't grow forever.
+- You need memory to *die* on a schedule, and need to prove it died (hash-only tombstones).
+- You want memory rules to be deterministic and auditable — no model in the loop, no network.
+- You're offline, air-gapped, or on a device where a vector DB is too heavy.
+- You need a conservation law you can assert in tests: nothing vanishes unaccounted.
+
+**Don't use it when:**
+
+- You need semantic similarity search. This is keyword + substring scoring, by design.
+  Pair it with an embedder if you need that; keep this as the retention policy.
+- You want a managed service with a dashboard. The library is the floor;
+  a hosted option is separate and optional.
+- You need multi-agent shared memory today. `toJSON`/`fromJSON` is there,
+  but cross-node sync is on the [roadmap](./ROADMAP.md), not in 0.2.1.
+
+**How it differs from a vector store:** a vector store answers "what is similar?"
+This answers "what survives, for how long, and what is provably gone?"
+
 ## Install
 
 ```bash
