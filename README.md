@@ -54,12 +54,33 @@ This answers "what survives, for how long, and what is provably gone?"
 
 ## Install
 
+### From GitHub — available now
+
 ```bash
 npm install github:JunYueZhiNeng/tiered-decay-memory
 ```
 
-> The npm registry release is on the [roadmap](./ROADMAP.md); until then,
-> install directly from GitHub (zero dependencies, so this is equivalent).
+Pin an exact version:
+
+```bash
+npm install github:JunYueZhiNeng/tiered-decay-memory#v0.2.1
+```
+
+### From a CDN — no install
+
+```js
+import { ThreeSlotMemory } from 'https://cdn.jsdelivr.net/gh/JunYueZhiNeng/tiered-decay-memory@v0.2.1/src/index.js'
+```
+
+### From the npm registry
+
+Not published there yet. npm now requires a hardware security key on the
+publishing account, and that step is still pending; the registry release is
+tracked in [ROADMAP](./ROADMAP.md).
+
+This is not a functional gap. The package has zero dependencies, so the GitHub
+install above pulls the same tagged source that a registry tarball would
+contain — same files, same version, same `require('tiered-decay-memory')`.
 
 ## Quickstart
 

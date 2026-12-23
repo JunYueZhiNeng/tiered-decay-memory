@@ -26,11 +26,29 @@
 
 ## 安装
 
+### 从 GitHub 安装（现在就能用）
+
 ```bash
 npm install github:JunYueZhiNeng/tiered-decay-memory
 ```
 
-> npm 官方源发布见 [ROADMAP](./ROADMAP.md)；发布前请从 GitHub 安装（零依赖，效果等同）。
+锁定到指定版本：
+
+```bash
+npm install github:JunYueZhiNeng/tiered-decay-memory#v0.2.1
+```
+
+### 从 CDN 直接引用（免安装）
+
+```js
+import { ThreeSlotMemory } from 'https://cdn.jsdelivr.net/gh/JunYueZhiNeng/tiered-decay-memory@v0.2.1/src/index.js'
+```
+
+### 从 npm 官方源安装
+
+暂未发布。npm 现在要求发布账号绑定硬件安全密钥，这一步尚未完成，官方源发布记录在 [ROADMAP](./ROADMAP.md) 里。
+
+这不是功能缺失：本包零依赖，上面的 GitHub 安装拉到的就是同一个 tag 的源码，文件、版本、`require('tiered-decay-memory')` 用法完全一致。
 
 ## 托管服务
 
