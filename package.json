@@ -1,6 +1,6 @@
 {
   "name": "tiered-decay-memory",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Zero-dependency model-agnostic memory store: three-slot quantitative tidal/decay/extraction with pluggable pin and compaction policies and an injectable clock.",
   "main": "src/index.js",
   "type": "commonjs",

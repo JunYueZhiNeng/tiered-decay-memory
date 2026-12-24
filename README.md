@@ -65,6 +65,13 @@ npm install tiered-decay-memory
 Published on the official registry: https://www.npmjs.com/package/tiered-decay-memory
 Zero dependencies, Node 18+.
 
+If a regional mirror lags behind (wrong version resolved), pin the official
+registry explicitly:
+
+```bash
+npm install tiered-decay-memory --registry=https://registry.npmjs.org
+```
+
 ### From GitHub — same source, pinned
 
 ```bash

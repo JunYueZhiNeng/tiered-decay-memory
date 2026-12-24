@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.2.2
+
+- Docs only, no code change: registry install is now the primary path in both
+  READMEs; added a note on pinning `--registry=https://registry.npmjs.org` when a
+  regional mirror lags.
+- Added npm version / downloads badges.
+
 ## 0.2.1 - 2026-12-24
 
 ### Added

@@ -36,6 +36,12 @@ npm install tiered-decay-memory
 
 包地址：https://www.npmjs.com/package/tiered-decay-memory 。零依赖，Node 18+。
 
+国内网络如遇淘宝镜像同步滞后（装到的版本号不对），直接指定官方源即可：
+
+```bash
+npm install tiered-decay-memory --registry=https://registry.npmjs.org
+```
+
 ### 从 GitHub 安装（同一份源码，可锁版本）
 
 ```bash
