@@ -21,7 +21,7 @@ TwinAgent brain stay closed.
 
 - English + Chinese docs, runnable examples, reproducible benchmarks. (done)
 - CI badge via GitHub Actions. (done)
-- npm registry release (until then, install from GitHub).
+- npm registry release: https://www.npmjs.com/package/tiered-decay-memory (done, 0.2.1)
 - Gitee mirror for mainland-China access.
 - Public spec archive with timestamps on the project site. (done:
   https://shuangshengjiai.com/opensource/)
@@ -76,7 +76,7 @@ TwinAgent 大脑闭源。
   约 1% 萃取（守一）、隐月式渐进风化、守恒审计（浮点容差）、fail-closed 压缩、
   可插拔策略端口、可注入时钟、经典两级 API、Apache-2.0、44 项测试。
 - **下一步 v0.2.x（进行中）**：双语文档/示例/基准（已完成）、CI 徽章（已完成）、
-  npm 发布、Gitee 镜像、索引检索替代全表扫描；官网规范库主源已上线：
+  npm 官方源发布（已完成 0.2.1）、Gitee 镜像、索引检索替代全表扫描；官网规范库主源已上线：
   https://shuangshengjiai.com/opensource/
 - **远期 v0.3+**：Python/Go 实现、主流 Agent 框架适配、压缩策略参考实现、
   托管云承接（console.shuangshengjiai.com，独立可选、闭源）。
