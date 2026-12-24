@@ -5,6 +5,8 @@
 [![ci](https://github.com/JunYueZhiNeng/tiered-decay-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/JunYueZhiNeng/tiered-decay-memory/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
+[![npm](https://img.shields.io/npm/v/tiered-decay-memory.svg)](https://www.npmjs.com/package/tiered-decay-memory)
+[![downloads](https://img.shields.io/npm/dm/tiered-decay-memory.svg)](https://www.npmjs.com/package/tiered-decay-memory)
 
 模型无关（model-agnostic）的**记忆生命周期库**：零依赖、确定性规则，让任何大模型或 Agent
 都拥有“记住、遗忘、沉淀”的能力，而不是无限堆积。
@@ -26,7 +28,15 @@
 
 ## 安装
 
-### 从 GitHub 安装（现在就能用）
+### 从 npm 官方源安装（推荐）
+
+```bash
+npm install tiered-decay-memory
+```
+
+包地址：https://www.npmjs.com/package/tiered-decay-memory 。零依赖，Node 18+。
+
+### 从 GitHub 安装（同一份源码，可锁版本）
 
 ```bash
 npm install github:JunYueZhiNeng/tiered-decay-memory
@@ -43,10 +53,6 @@ npm install github:JunYueZhiNeng/tiered-decay-memory#v0.2.1
 ```js
 import { ThreeSlotMemory } from 'https://cdn.jsdelivr.net/gh/JunYueZhiNeng/tiered-decay-memory@v0.2.1/src/index.js'
 ```
-
-### 从 npm 官方源安装
-
-暂未发布。npm 现在要求发布账号绑定硬件安全密钥，这一步尚未完成，官方源发布记录在 [ROADMAP](./ROADMAP.md) 里。
 
 这不是功能缺失：本包零依赖，上面的 GitHub 安装拉到的就是同一个 tag 的源码，文件、版本、`require('tiered-decay-memory')` 用法完全一致。
 

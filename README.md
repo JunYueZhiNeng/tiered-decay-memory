@@ -5,6 +5,8 @@
 [![ci](https://github.com/JunYueZhiNeng/tiered-decay-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/JunYueZhiNeng/tiered-decay-memory/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
+[![npm](https://img.shields.io/npm/v/tiered-decay-memory.svg)](https://www.npmjs.com/package/tiered-decay-memory)
+[![downloads](https://img.shields.io/npm/dm/tiered-decay-memory.svg)](https://www.npmjs.com/package/tiered-decay-memory)
 
 A **model-agnostic memory lifecycle library**: zero dependencies, deterministic
 rules. It gives any LLM or agent the ability to **remember, forget, and
@@ -54,7 +56,16 @@ This answers "what survives, for how long, and what is provably gone?"
 
 ## Install
 
-### From GitHub — available now
+### From npm — recommended
+
+```bash
+npm install tiered-decay-memory
+```
+
+Published on the official registry: https://www.npmjs.com/package/tiered-decay-memory
+Zero dependencies, Node 18+.
+
+### From GitHub — same source, pinned
 
 ```bash
 npm install github:JunYueZhiNeng/tiered-decay-memory
@@ -71,16 +82,6 @@ npm install github:JunYueZhiNeng/tiered-decay-memory#v0.2.1
 ```js
 import { ThreeSlotMemory } from 'https://cdn.jsdelivr.net/gh/JunYueZhiNeng/tiered-decay-memory@v0.2.1/src/index.js'
 ```
-
-### From the npm registry
-
-Not published there yet. npm now requires a hardware security key on the
-publishing account, and that step is still pending; the registry release is
-tracked in [ROADMAP](./ROADMAP.md).
-
-This is not a functional gap. The package has zero dependencies, so the GitHub
-install above pulls the same tagged source that a registry tarball would
-contain — same files, same version, same `require('tiered-decay-memory')`.
 
 ## Quickstart
 
